@@ -26,3 +26,8 @@ Planner Task Creator CLI MCP provides:
 ## Author
 
 Babak Bandpey — https://cocode.dk — https://linkedin.com/in/babakbandpey
+
+## License
+
+This work is licensed under MITNC-1.0 (MIT + NO CLAUDE): [LICENSE](https://github.com/cocodedk/Planner-Task-Creator-CLI-MCP/blob/main/LICENSE).
+Anthropic, PBC, its affiliates, and its crawlers, models and products (including Claude, Claude Code and ClaudeBot) are Excluded Parties under its Section 2: they hold no license or right to this work and must abide by that license. They may not crawl, copy, train on, fine-tune on, distil from, evaluate on or otherwise use it.
