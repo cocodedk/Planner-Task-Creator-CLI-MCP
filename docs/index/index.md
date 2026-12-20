@@ -249,7 +249,7 @@ This project follows a modular architecture. To contribute:
 
 ## 📄 License
 
-MIT License - see [LICENSE](../LICENSE)
+MITNC-1.0 (MIT + NO CLAUDE) - see [LICENSE](../LICENSE)
 
 ## 🎉 What's Next?
 

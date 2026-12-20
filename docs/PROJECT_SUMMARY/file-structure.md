@@ -8,7 +8,7 @@ planner-task-creator-cli-mcp/
 ├── tsconfig.json             # TypeScript configuration
 ├── pytest.ini                # Test configuration
 ├── .gitignore               # Git ignore patterns
-├── LICENSE                   # MIT license
+├── LICENSE                   # MITNC-1.0 license
 │
 ├── src/
 │   └── server.ts            # MCP server (250+ lines)
