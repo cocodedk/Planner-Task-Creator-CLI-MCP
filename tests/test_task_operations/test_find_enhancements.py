@@ -56,13 +56,14 @@ class TestGetTaskDetails:
     def test_get_task_details_valid_id(self, mock_token, mock_task_id, mock_task, mocker):
         """Test fetching task details with valid GUID"""
         mock_get = mocker.patch("planner_lib.task_operations.get_json")
-        mock_get.return_value = mock_task
+        mock_get.side_effect = [mock_task, {"description": "Task notes"}]
 
         result = get_task_details(mock_task_id, mock_token)
 
         assert result["id"] == mock_task_id
         assert result["title"] == "Test Task"
-        mock_get.assert_called_once()
+        assert result["description"] == "Task notes"
+        assert mock_get.call_count == 2
 
     def test_get_task_details_invalid_format_short(self, mock_token):
         """Test error with invalid GUID format (too short)"""

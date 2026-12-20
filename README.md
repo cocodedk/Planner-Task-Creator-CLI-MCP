@@ -562,7 +562,7 @@ Contributions are welcome! Please:
 
 ## License
 
-MIT License - see LICENSE file for details
+MITNC-1.0 (MIT + NO CLAUDE) - see LICENSE file for details
 
 ## Support
 
@@ -577,7 +577,7 @@ For issues and questions:
 
 ## License
 
-Apache-2.0 | © 2026 [Cocode](https://cocode.dk) | Created by [Babak Bandpey](https://linkedin.com/in/babakbandpey)
+MITNC-1.0 | © 2026 [Cocode](https://cocode.dk) | Created by [Babak Bandpey](https://linkedin.com/in/babakbandpey)
 
 ## Acknowledgments
 
