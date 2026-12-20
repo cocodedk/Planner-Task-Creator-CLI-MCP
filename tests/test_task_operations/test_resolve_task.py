@@ -37,12 +37,13 @@ class TestResolveTask:
         mock_task = {"id": task_id, "title": "Test Task"}
 
         mock_get = mocker.patch("planner_lib.task_operations.get_json")
-        mock_get.return_value = mock_task
+        mock_get.side_effect = [mock_task, {"description": "Task notes"}]
 
         result = resolve_task(mock_token, task_id)
 
         assert result["id"] == task_id
-        mock_get.assert_called_once()
+        assert result["description"] == "Task notes"
+        assert mock_get.call_count == 2
 
     def test_resolve_task_by_title_exact_match(self, mock_token, mock_tasks, mocker):
         """Test resolving task by exact title match"""

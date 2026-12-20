@@ -40,23 +40,29 @@ class TestListTasks:
     def test_list_tasks_by_plan(self, mock_token, mock_tasks, mocker):
         """Test listing tasks by plan ID"""
         mock_get = mocker.patch("planner_lib.task_operations.get_json")
-        mock_get.return_value = {"value": mock_tasks}
+        mock_get.side_effect = [{"value": mock_tasks}] + [
+            {"description": f"Notes {n}"} for n in (1, 2, 3)
+        ]
 
         result = list_tasks(mock_token, plan_id="plan-id-1")
 
         assert len(result) == 3
         assert result[0]["title"] == "Task One"
-        mock_get.assert_called_once()
+        assert result[0]["description"] == "Notes 1"
+        assert mock_get.call_count == 4
 
     def test_list_tasks_by_bucket(self, mock_token, mock_tasks, mocker):
         """Test listing tasks by bucket ID"""
         mock_get = mocker.patch("planner_lib.task_operations.get_json")
-        mock_get.return_value = {"value": mock_tasks}
+        mock_get.side_effect = [{"value": mock_tasks}] + [
+            {"description": f"Notes {n}"} for n in (1, 2, 3)
+        ]
 
         result = list_tasks(mock_token, bucket_id="bucket-id-1")
 
         assert len(result) == 3
-        mock_get.assert_called_once()
+        assert result[2]["description"] == "Notes 3"
+        assert mock_get.call_count == 4
 
     def test_list_tasks_incomplete_only(self, mock_token, mock_tasks, mocker):
         """Test filtering incomplete tasks"""
